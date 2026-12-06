@@ -1,0 +1,195 @@
+{
+  "parameters": {
+    "at": 30,
+    "window": 12,
+    "layers": {
+      "upper": {
+        "degree": [
+          63,
+          66
+        ],
+        "amount": 55
+      },
+      "lower": {
+        "degree": [
+          42,
+          46
+        ],
+        "amount": 30
+      }
+    },
+    "plans": {
+      "isolatedWash": {
+        "min": 40,
+        "flow": 1.4
+      },
+      "upperMix": {
+        "min": 45,
+        "flow": 3,
+        "mixedUpperAfter": [
+          49,
+          54
+        ]
+      },
+      "curing": {
+        "min": 60,
+        "amount": 36,
+        "preheatMin": 47,
+        "preheatAmount": 12,
+        "flowMax": 3
+      }
+    },
+    "prior": {
+      "curingReceived": 9
+    },
+    "nextRequest": 42,
+    "routes": {
+      "simultaneousLowerWashAllowed": true,
+      "upperWashDivertsLowerReturn": true,
+      "preheatSecondaryOutlet": {
+        "min": 47,
+        "flow": 1.2
+      },
+      "upperReturnAddsAtLeast": 5
+    },
+    "independentWash": 3
+  },
+  "devices": [
+    {
+      "id": "old",
+      "mode": "line",
+      "boot": 2,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "new",
+      "mode": "binary",
+      "boot": 3,
+      "history": 7,
+      "receiptDepth": 2
+    },
+    {
+      "id": "sensor",
+      "mode": "udp",
+      "boot": 4,
+      "history": 8,
+      "receiptDepth": 3
+    },
+    {
+      "id": "actuator",
+      "mode": "line",
+      "boot": 5,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "counter",
+      "mode": "binary",
+      "boot": 6,
+      "history": 7,
+      "receiptDepth": 2
+    }
+  ],
+  "events": [
+    [
+      12,
+      "old",
+      "stratum",
+      {
+        "layer": "upper",
+        "range": [
+          63,
+          66
+        ],
+        "volume": 55
+      }
+    ],
+    [
+      15,
+      "sensor",
+      "stratum",
+      {
+        "layer": "lower",
+        "range": [
+          42,
+          46
+        ],
+        "volume": 30
+      }
+    ],
+    [
+      19,
+      "actuator",
+      "return",
+      {
+        "requestedLayer": "lower",
+        "actualLayer": null
+      }
+    ],
+    [
+      22,
+      "new",
+      "draw",
+      {
+        "end": "curing",
+        "layer": "upper",
+        "volume": 9,
+        "tempRange": [
+          62,
+          63
+        ]
+      }
+    ],
+    [
+      25,
+      "counter",
+      "claim",
+      {
+        "job": "new-combined",
+        "amount": 66,
+        "stage": "requested"
+      }
+    ],
+    [
+      26,
+      "new",
+      "draw",
+      {
+        "end": "wash-separate",
+        "layer": "external",
+        "volume": 3,
+        "tempRange": [
+          43,
+          45
+        ]
+      }
+    ],
+    [
+      28,
+      "sensor",
+      "returnMixTest",
+      {
+        "lowerIncoming": [
+          38,
+          41
+        ],
+        "upperPortAfterReturn": [
+          49,
+          54
+        ],
+        "heatedWithdrawalRateMax": 3
+      }
+    ],
+    [
+      29,
+      "counter",
+      "claim",
+      {
+        "job": "prior-curing",
+        "amount": 9,
+        "stage": "received"
+      }
+    ]
+  ]
+}
