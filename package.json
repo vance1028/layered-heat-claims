@@ -7,6 +7,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "fixture": "node tools/device.mjs"
+    "fixture": "node tools/device.mjs",
+    "plan": "node tools/plan.mjs",
+    "report": "node tools/report.mjs",
+    "orders": "node tools/desk.mjs",
+    "serve": "node tools/desk.mjs serve"
   }
 }
