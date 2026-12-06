@@ -37,6 +37,10 @@
         "preheatMin": 47,
         "preheatAmount": 12,
         "flowMax": 3
+      },
+      "wash": {
+        "minimum": 15,
+        "full": 30
       }
     },
     "prior": {
